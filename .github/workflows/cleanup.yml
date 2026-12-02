@@ -1,0 +1,60 @@
+# Remove the previews of closed pull requests
+#
+#  For every pr/<number>/ folder, check the pull request in fortran-lang/webpage
+#  and delete the folder if the pull request is closed (merged or not).
+#  Runs daily, and can be started by hand from the Actions tab.
+#
+
+name: Remove previews of closed pull requests
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+
+permissions:
+  contents: write # push the removal
+
+concurrency:
+  group: cleanup
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Remove previews of closed pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          removed=()
+          for dir in pr/*/; do
+            number=$(basename "$dir")
+            [[ "$number" =~ ^[0-9]+$ ]] || continue
+            state=$(gh api "repos/fortran-lang/webpage/pulls/$number" --jq .state)
+            echo "Pull request #$number is $state"
+            if [ "$state" = closed ]; then
+              git rm -rq "pr/$number"
+              removed+=("#$number")
+            fi
+          done
+          if [ ${#removed[@]} -eq 0 ]; then
+            echo "Nothing to remove."
+            exit 0
+          fi
+
+          git config user.name Fortran
+          git config user.email 53436240+fortran-lang@users.noreply.github.com
+          git commit -q -m "Remove previews of closed pull requests ${removed[*]}"
+          # A preview may be deployed at the same time: rebase onto it and retry.
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              exit 0
+            fi
+            sleep $((attempt * 10))
+            git pull -q --rebase
+          done
+          exit 1
