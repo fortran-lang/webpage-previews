@@ -2,13 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://fortran-lang.org</id>
   <title>Blog</title>
-  <updated>2026-12-18T16:20:49.101398+00:00</updated>
+  <updated>2026-12-18T16:46:30.458367+00:00</updated>
   <link href="https://fortran-lang.org"/>
   <link href="https://fortran-lang.org/news/atom.xml" rel="self"/>
   <generator uri="https://ablog.readthedocs.io/" version="0.11.13">ABlog</generator>
   <entry>
     <id>https://fortran-lang.org/news/2026/12-18-Fortran-birthday/</id>
-    <title>Celebrating 70 years of Fortran</title>
+    <title>Reflections on the Fortran 70th birthday celebrations</title>
     <updated>2026-12-18T00:00:00+00:00</updated>
     <author>
       <name>Joe Wallwork</name>
