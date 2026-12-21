@@ -724,9 +724,18 @@ hackathon</p>
 <a class="reference external" href="https://fortran-lang.org/news/2026/01-23-Fortran-index-blogpost/">previous blog post</a>)
 focused on making improvements to the Fortran-lang
 <a class="reference external" href="https://fortran-lang.org/packages/">package index</a>. We made great progress with
-some long-standing tasks, including filtering/sorting packages, closer
-integration with fpm, and CI automation. Hopefully these improvements will all
-be available soon.</p>
+some long-standing tasks, including filtering/sorting packages (coming soon!),
+CI automation, and closer integration with fpm. CI automation improvements
+include a preview build for the
+<a class="reference external" href="https://github.com/fortran-lang/webpage">webpage</a> repo, which is now
+automatically created once actions are approved by a maintainer. Regarding the
+<code class="docutils literal notranslate"><span class="pre">fpm</span></code> improvements, since
+<a class="reference external" href="https://github.com/fortran-lang/fpm/pull/1434">fpm:#1434</a> <code class="docutils literal notranslate"><span class="pre">fpm</span></code> now has the
+ability to find other packages. You can now run</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>fpm<span class="w"> </span>find<span class="w"> </span>&lt;keyword&gt;
+</pre></div>
+</div>
+<p>to search the package index names and tags.</p>
 </section>
 <section id="main-workshop">
 <h2>Main workshop<a class="headerlink" href="#main-workshop" title="Link to this heading">#</a></h2>
